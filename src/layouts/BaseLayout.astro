@@ -108,10 +108,12 @@ const schemaPayload = structuredData ?? defaultSchema;
     </div>
 
     <script>
+      import { inject } from '@vercel/analytics';
       import { initAmbientWebGL } from '../scripts/webgl';
       import { initScrollSystem } from '../scripts/scroll';
       import { initWhatsAppBuilder } from '../scripts/whatsapp-builder';
 
+      inject({ framework: 'astro' });
       initAmbientWebGL();
       initScrollSystem();
       initWhatsAppBuilder();

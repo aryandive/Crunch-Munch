@@ -12,6 +12,7 @@
   "dependencies": {
     "@fontsource/dm-sans": "^5.2.5",
     "@fontsource/fraunces": "^5.2.5",
+    "@vercel/analytics": "^2.0.1",
     "astro": "^5.17.1",
     "gsap": "^3.12.7",
     "lenis": "^1.2.3",
