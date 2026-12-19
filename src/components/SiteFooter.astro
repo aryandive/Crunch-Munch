@@ -23,9 +23,9 @@ import { SITE } from '../data/site';
         target="_blank"
         rel="noopener noreferrer"
         class="btn btn--primary"
-        aria-label="Chat with Crunch and Munch Pune on WhatsApp"
+        aria-label={`Chat with Crunch and Munch Pune on WhatsApp (${SITE.whatsappDisplay})`}
       >
-        Chat on WhatsApp
+        WhatsApp · {SITE.whatsappDisplay}
       </a>
       <a
         href={SITE.menuPdfUrl}

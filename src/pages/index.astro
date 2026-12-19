@@ -14,14 +14,22 @@ import {
   STREET_MENU_ITEMS,
 } from '../data/site';
 
-const siteUrl = (Astro.site ?? new URL('https://crunchandmunchpune.in')).toString();
+const siteUrl = (Astro.site ?? new URL('https://crunch-munch.vercel.app')).toString();
 const ogImageUrl = new URL(SITE.ogBannerPath, siteUrl).toString();
 
 const homeStructuredData = {
   '@context': 'https://schema.org',
   '@graph': [
     {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}#website`,
+      url: siteUrl,
+      name: `${SITE.brandName} Pune`,
+      inLanguage: 'en-IN',
+    },
+    {
       '@type': ['FoodEstablishment', 'CateringService'],
+      '@id': `${siteUrl}#business`,
       name: SITE.brandName,
       description: SITE.description,
       url: siteUrl,
@@ -38,6 +46,12 @@ const homeStructuredData = {
         addressRegion: 'MH',
         addressCountry: 'IN',
       },
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'reservations',
+        url: SITE.whatsappBaseUrl,
+        availableLanguage: ['English', 'Hindi', 'Marathi'],
+      },
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: 'Pune Live Food Stalls & Event Bulk Orders',
@@ -48,7 +62,7 @@ const homeStructuredData = {
               '@type': 'Service',
               name: 'Live Event Food Stalls (Min. 50 Plates & Custom Setups)',
               description:
-                'On-site live counters for grilled sandwiches, loaded nachos, pattice, samosas, and specialty tea & coffee bars using 100% Amul Butter and Amul Cheese.',
+                'On-site live counters for grilled sandwiches, loaded nachos, crisp puff pattice, samosas, and specialty tea & coffee bars using 100% Amul Butter and Amul Cheese.',
             },
           },
           {
@@ -62,6 +76,36 @@ const homeStructuredData = {
           },
         ],
       },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${siteUrl}#faq`,
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'What is the minimum order quantity for Crunch & Munch Pune live stalls?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Standard per-plate items such as Amul-Grilled Sandwiches, Loaded Nachos, Crisp Puff Pattice, and Samosas start at a minimum of 50 plates. Tea & Coffee Bars and bespoke multi-stall setups are customized per guest count.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Do you use real Amul Butter and Amul Cheese?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Yes. Crunch & Munch uses strictly 100% Amul Butter for grilling and 100% hand-grated Amul Cheese—with zero margarine or synthetic cheese blends.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Can I book bulk party platters instead of a full live stall in Pune?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Yes. We offer both on-site live food stalls and fresh-batch bulk snack orders or party platters across Pune for weddings, birthdays, corporate events, and private gatherings.',
+          },
+        },
+      ],
     },
   ],
 };

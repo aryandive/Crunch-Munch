@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://crunchandmunchpune.in/sitemap.xml
+Sitemap: https://crunch-munch.vercel.app/sitemap.xml

@@ -64,8 +64,8 @@ npm run build
 npm run preview
 ```
 
-## Before Going Live
+## Live Site & Contact
 
-1. Update `whatsappNumber` and `whatsappBaseUrl` in `src/data/site.ts` (`91XXXXXXXXXX`) with your active WhatsApp Business number.
-2. Replace `public/downloads/crunch-and-munch-menu.pdf` with your final menu brochure PDF.
-3. Deploy the repository directly to Vercel (zero configuration needed; `vercel.json` handles headers and caching).
+- **Production URL:** [https://crunch-munch.vercel.app/](https://crunch-munch.vercel.app/)
+- **WhatsApp Inquiries:** `+91 88305 10980` (`https://wa.me/918830510980`)
+- **Deployment:** Deployed as a static site on Vercel (`vercel.json` handles security headers and immutable caching).

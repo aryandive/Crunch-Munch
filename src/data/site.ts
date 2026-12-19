@@ -5,8 +5,9 @@ export const SITE = {
   tagline: 'Live Event Food Stalls & Bulk Snack Orders in Pune',
   description:
     'Live event food stalls and bulk snack orders across Pune. 100% Amul Butter, 100% Amul Cheese, zero-carryover fresh batches, and customizable platters & counters for weddings, corporate events, birthdays, and private gatherings.',
-  whatsappNumber: '91XXXXXXXXXX',
-  whatsappBaseUrl: 'https://wa.me/91XXXXXXXXXX',
+  whatsappNumber: '918830510980',
+  whatsappDisplay: '+91 88305 10980',
+  whatsappBaseUrl: 'https://wa.me/918830510980',
   menuPdfUrl: '/downloads/crunch-and-munch-menu.pdf',
   ogBannerPath: '/og-banner.jpg',
   heroImage: {
