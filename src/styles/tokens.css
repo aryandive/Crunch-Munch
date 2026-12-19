@@ -1,0 +1,107 @@
+/* ==========================================================================
+   Crunch & Munch (Pune) — 3-World Narrative Design Tokens
+   Controlled via body[data-theme="editorial" | "daylight" | "street"]
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Fluid Type Scale */
+  --text-xs: clamp(0.75rem, 0.71rem + 0.18vw, 0.84rem);
+  --text-sm: clamp(0.875rem, 0.84rem + 0.18vw, 0.96rem);
+  --text-base: clamp(1rem, 0.96rem + 0.22vw, 1.1rem);
+  --text-lg: clamp(1.15rem, 1.08rem + 0.35vw, 1.35rem);
+  --text-xl: clamp(1.45rem, 1.28rem + 0.8vw, 1.95rem);
+  --text-2xl: clamp(1.9rem, 1.55rem + 1.65vw, 2.85rem);
+  --text-hero: clamp(2.45rem, 1.85rem + 2.9vw, 4.35rem);
+
+  /* Layout & Spacing */
+  --container-max: 1180px;
+  --gutter: clamp(1.125rem, 3.5vw, 2.5rem);
+  --section-pad-y: clamp(3.75rem, 7vw, 6.5rem);
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 9999px;
+
+  /* Touch & Motion */
+  --touch-min: 44px;
+  --theme-transition: 0.4s ease;
+  --mobile-dock-height: 76px;
+
+  /* Default (Chapter 1: Editorial) */
+  --bg: #12100E;
+  --bg-elevated: #1C1815;
+  --bg-card: #181411;
+  --bg-tint: rgba(216, 183, 120, 0.08);
+  --text: #F5F2EB;
+  --text-muted: #C7BFA9;
+  --accent: #D8B778;
+  --accent-ink: #D8B778;
+  --accent-contrast: #12100E;
+  --secondary: #9A7440;
+  --border: rgba(216, 183, 120, 0.22);
+  --border-strong: rgba(216, 183, 120, 0.48);
+  --placeholder-bg: #201B16;
+  --placeholder-grid: rgba(216, 183, 120, 0.09);
+  --dock-bg: rgba(18, 16, 14, 0.92);
+}
+
+/* Chapter 1: Warm Artisanal Editorial */
+body[data-theme='editorial'] {
+  --bg: #12100E;
+  --bg-elevated: #1C1815;
+  --bg-card: #181411;
+  --bg-tint: rgba(216, 183, 120, 0.08);
+  --text: #F5F2EB;
+  --text-muted: #C7BFA9;
+  --accent: #D8B778;
+  --accent-ink: #D8B778;
+  --accent-contrast: #12100E;
+  --secondary: #9A7440;
+  --border: rgba(216, 183, 120, 0.22);
+  --border-strong: rgba(216, 183, 120, 0.48);
+  --placeholder-bg: #201B16;
+  --placeholder-grid: rgba(216, 183, 120, 0.09);
+  --dock-bg: rgba(18, 16, 14, 0.92);
+}
+
+/* Chapter 2: Crisp Daylight Cafe */
+body[data-theme='daylight'] {
+  --bg: #F5F2EB;
+  --bg-elevated: #FFFFFF;
+  --bg-card: #EDE7DA;
+  --bg-tint: rgba(201, 138, 62, 0.12);
+  --text: #1B3022;
+  --text-muted: #3F5747;
+  --accent: #C98A3E;
+  --accent-ink: #8C5819;
+  --accent-contrast: #1B3022;
+  --secondary: #2B4C36;
+  --border: rgba(27, 48, 34, 0.15);
+  --border-strong: rgba(27, 48, 34, 0.34);
+  --placeholder-bg: #E5DEC9;
+  --placeholder-grid: rgba(27, 48, 34, 0.07);
+  --dock-bg: rgba(245, 242, 235, 0.94);
+}
+
+/* Chapter 3: Vibrant Street-Luxe */
+body[data-theme='street'] {
+  --bg: #0F1115;
+  --bg-elevated: #171A21;
+  --bg-card: #14171D;
+  --bg-tint: rgba(245, 158, 11, 0.1);
+  --text: #F5F2EB;
+  --text-muted: #B9C0CC;
+  --accent: #F59E0B;
+  --accent-ink: #F59E0B;
+  --accent-contrast: #0F1115;
+  --secondary: #D94A2B;
+  --border: rgba(245, 158, 11, 0.24);
+  --border-strong: rgba(245, 158, 11, 0.5);
+  --placeholder-bg: #1B1F28;
+  --placeholder-grid: rgba(245, 158, 11, 0.08);
+  --dock-bg: rgba(15, 17, 21, 0.94);
+}

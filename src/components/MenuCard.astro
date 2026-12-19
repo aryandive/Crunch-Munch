@@ -1,0 +1,123 @@
+---
+import type { MenuItem } from '../data/site';
+
+interface Props {
+  item: MenuItem;
+}
+
+const { item } = Astro.props;
+const aspectClass = item.aspect === '4/5' ? 'media-frame--4-5' : 'media-frame--4-3';
+const isCustom = item.badge.startsWith('Custom Setup');
+---
+
+<article class="menu-card surface-card" data-reveal>
+  <div class={`media-frame sketch-plate ${aspectClass}`}>
+    <img
+      src={item.imageSrc}
+      alt={item.imageAlt}
+      width={item.imageWidth}
+      height={item.imageHeight}
+      loading="lazy"
+      decoding="async"
+      draggable="false"
+      class="sketch-plate__img"
+    />
+  </div>
+
+  <div class="menu-card__body">
+    <div class="menu-card__meta">
+      <span class:list={['qty-badge', { 'qty-badge--custom': isCustom }]}>
+        {item.badge}
+      </span>
+    </div>
+
+    <h3 class="menu-card__title">{item.name}</h3>
+    <p class="menu-card__desc">{item.description}</p>
+
+    <ul class="menu-card__highlights" aria-label={`${item.name} highlights`}>
+      {item.highlights.map((point) => (
+        <li class="menu-card__highlight">{point}</li>
+      ))}
+    </ul>
+  </div>
+</article>
+
+<style>
+  .menu-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 0.9rem;
+    gap: 1rem;
+  }
+
+  .menu-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: 0.25rem 0.2rem 0.35rem;
+    flex: 1;
+  }
+
+  .menu-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .qty-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.32rem 0.72rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--bg-tint);
+    border: 1px solid var(--border-strong);
+    color: var(--accent-ink);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+
+  .qty-badge--custom {
+    border-style: dashed;
+  }
+
+  .menu-card__title {
+    font-size: clamp(1.25rem, 1.12rem + 0.5vw, 1.5rem);
+    color: var(--text);
+  }
+
+  .menu-card__desc {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    line-height: 1.58;
+  }
+
+  .menu-card__highlights {
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.9rem;
+  }
+
+  .menu-card__highlight {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .menu-card__highlight::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: var(--accent);
+    flex-shrink: 0;
+  }
+</style>

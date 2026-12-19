@@ -1,0 +1,121 @@
+---
+import { SITE } from '../data/site';
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div class="site-footer__brand">
+      <p class="site-footer__title">{SITE.brandName}</p>
+      <p class="site-footer__copy">
+        Live artisanal food stalls and event bulk snack orders across Pune, Maharashtra.
+        100% Amul Butter &amp; 100% Amul Cheese. Zero carryover. Surplus donated locally.
+      </p>
+      <div class="site-footer__areas" aria-label="Pune service zones">
+        {SITE.serviceAreas.map((area) => (
+          <span class="area-tag">{area}</span>
+        ))}
+      </div>
+    </div>
+
+    <div class="site-footer__cta">
+      <a
+        href={SITE.whatsappBaseUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn--primary"
+        aria-label="Chat with Crunch and Munch Pune on WhatsApp"
+      >
+        Chat on WhatsApp
+      </a>
+      <a
+        href={SITE.menuPdfUrl}
+        download="Crunch-and-Munch-Pune-Menu.pdf"
+        class="btn btn--secondary"
+        aria-label="Download Crunch and Munch Pune menu PDF"
+      >
+        Download Menu PDF
+      </a>
+    </div>
+  </div>
+
+  <div class="container site-footer__bottom">
+    <p>© {new Date().getFullYear()} {SITE.brandName} · Pune, India. All rights reserved.</p>
+    <p>All live stalls &amp; bulk orders are customizable to event requirements.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border);
+    padding-top: clamp(2.5rem, 5vw, 4rem);
+    padding-bottom: clamp(2rem, 4vw, 3rem);
+    transition: border-color var(--theme-transition);
+  }
+
+  .site-footer__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  @media (min-width: 768px) {
+    .site-footer__inner {
+      flex-direction: row;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+  }
+
+  .site-footer__title {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .site-footer__copy {
+    margin-top: 0.6rem;
+    max-width: 48ch;
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+
+  .site-footer__areas {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .area-tag {
+    padding: 0.25rem 0.6rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .site-footer__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .site-footer__bottom {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  @media (min-width: 768px) {
+    .site-footer__bottom {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+  }
+</style>

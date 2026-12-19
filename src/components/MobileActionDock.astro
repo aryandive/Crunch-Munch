@@ -1,0 +1,62 @@
+---
+import { SITE } from '../data/site';
+---
+
+<nav class="mobile-dock no-print" aria-label="Quick event booking actions">
+  <div class="mobile-dock__inner">
+    <a
+      href={SITE.menuPdfUrl}
+      download="Crunch-and-Munch-Pune-Menu.pdf"
+      class="btn btn--secondary mobile-dock__btn"
+      aria-label="Download Crunch and Munch Pune menu PDF"
+    >
+      Download Menu (PDF)
+    </a>
+    <a
+      href="#whatsapp-builder"
+      class="btn btn--primary mobile-dock__btn"
+      aria-label="Book live stalls or bulk orders on WhatsApp"
+    >
+      Book on WhatsApp
+    </a>
+  </div>
+</nav>
+
+<style>
+  .mobile-dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    background-color: var(--dock-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border-strong);
+    padding: 0.6rem var(--gutter) calc(0.6rem + env(safe-area-inset-bottom, 0px));
+    transition:
+      background-color var(--theme-transition),
+      border-color var(--theme-transition);
+  }
+
+  .mobile-dock__inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+    max-width: var(--container-max);
+    margin-inline: auto;
+  }
+
+  .mobile-dock__btn {
+    width: 100%;
+    padding-inline: 0.7rem;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+
+  @media (min-width: 768px) {
+    .mobile-dock {
+      display: none;
+    }
+  }
+</style>

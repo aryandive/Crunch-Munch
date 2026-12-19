@@ -1,0 +1,113 @@
+---
+import { SITE } from '../data/site';
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href="/" class="brand-mark" aria-label="Crunch & Munch Pune Home">
+      <span class="brand-mark__name">{SITE.brandName}</span>
+      <span class="brand-mark__city">Pune · Live Stalls &amp; Bulk</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="#quality-guarantee" class="site-nav__link">Amul Guarantee</a>
+      <a href="#cafe-menu" class="site-nav__link">Cafe Stalls</a>
+      <a href="#street-stalls" class="site-nav__link">Street Counters</a>
+      <a href="#whatsapp-builder" class="site-nav__link">Book Event</a>
+    </nav>
+
+    <div class="site-header__actions">
+      <a
+        href={SITE.menuPdfUrl}
+        download="Crunch-and-Munch-Pune-Menu.pdf"
+        class="btn btn--secondary header-cta-pdf"
+        aria-label="Download Crunch and Munch Pune menu PDF"
+      >
+        Menu PDF
+      </a>
+      <a
+        href="#whatsapp-builder"
+        class="btn btn--primary"
+        aria-label="Book live stalls or bulk snack orders on WhatsApp"
+      >
+        Book on WhatsApp
+      </a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    padding-top: 1rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .brand-mark {
+    display: inline-flex;
+    flex-direction: column;
+    min-height: var(--touch-min);
+    justify-content: center;
+  }
+
+  .brand-mark__name {
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--text);
+  }
+
+  .brand-mark__city {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+  }
+
+  .site-nav {
+    display: none;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .site-nav__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-min);
+    padding-inline: 0.75rem;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: color 0.2s ease;
+  }
+
+  .site-nav__link:hover {
+    color: var(--accent-ink);
+  }
+
+  .site-header__actions {
+    display: none;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  @media (min-width: 768px) {
+    .site-header__actions {
+      display: flex;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .site-nav {
+      display: flex;
+    }
+  }
+</style>

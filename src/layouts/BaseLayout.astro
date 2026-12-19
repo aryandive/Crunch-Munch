@@ -1,0 +1,120 @@
+---
+import '@fontsource/fraunces/latin-500.css';
+import '@fontsource/fraunces/latin-600.css';
+import '@fontsource/fraunces/latin-700.css';
+import '@fontsource/fraunces/latin-600-italic.css';
+import '@fontsource/dm-sans/latin-400.css';
+import '@fontsource/dm-sans/latin-500.css';
+import '@fontsource/dm-sans/latin-700.css';
+
+import '../styles/tokens.css';
+import '../styles/global.css';
+
+import { SITE } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  initialTheme?: 'editorial' | 'daylight' | 'street';
+  noindex?: boolean;
+  structuredData?: Record<string, unknown>;
+}
+
+const {
+  title = `${SITE.brandName} Pune | Live Event Food Stalls & Bulk Snack Orders`,
+  description = SITE.description,
+  initialTheme = 'editorial',
+  noindex = false,
+  structuredData,
+} = Astro.props;
+
+const canonicalUrl = new URL(
+  Astro.url.pathname,
+  Astro.site ?? 'https://crunchandmunchpune.in'
+).toString();
+const ogImageUrl = new URL(
+  SITE.ogBannerPath,
+  Astro.site ?? 'https://crunchandmunchpune.in'
+).toString();
+
+const defaultSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FoodEstablishment',
+  name: SITE.brandName,
+  description: SITE.description,
+  url: canonicalUrl,
+  image: ogImageUrl,
+  servesCuisine: 'Indian Street Food, Cafe Snacks, Beverages',
+  priceRange: '₹₹',
+  areaServed: SITE.serviceAreas.map((area) => ({
+    '@type': 'Place',
+    name: `${area}, Pune`,
+  })),
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Pune',
+    addressRegion: 'MH',
+    addressCountry: 'IN',
+  },
+};
+
+const schemaPayload = structuredData ?? defaultSchema;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta
+      name="keywords"
+      content="Crunch and Munch Pune, live food stalls Pune, bulk snack orders Pune, wedding food stalls Pune, corporate event catering Pune, birthday party food stall Pune, Amul butter grilled sandwich stall Pune, live pattice counter Pune, tea coffee bar event Pune"
+    />
+    <meta name="theme-color" content="#12100E" />
+    <meta name="geo.region" content="IN-MH" />
+    <meta name="geo.placename" content="Pune" />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:site_name" content={`${SITE.brandName} Pune`} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/jpeg" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json" set:html={JSON.stringify(schemaPayload)} />
+  </head>
+  <body data-theme={initialTheme}>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+    <div class="site-shell">
+      <slot />
+    </div>
+
+    <script>
+      import { initAmbientWebGL } from '../scripts/webgl';
+      import { initScrollSystem } from '../scripts/scroll';
+      import { initWhatsAppBuilder } from '../scripts/whatsapp-builder';
+
+      initAmbientWebGL();
+      initScrollSystem();
+      initWhatsAppBuilder();
+    </script>
+  </body>
+</html>

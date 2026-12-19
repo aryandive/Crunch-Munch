@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title={`Page Not Found · ${SITE.brandName} Pune`}
+  description="The page you are looking for could not be found. Return to Crunch & Munch Pune live food stalls and event catering."
+  initialTheme="editorial"
+  noindex={true}
+>
+  <SiteHeader />
+
+  <main id="main-content" class="not-found">
+    <div class="container">
+      <div class="not-found__card surface-card">
+        <span class="eyebrow">404 · Route Not Found</span>
+        <h1 class="not-found__title">This Counter Isn&rsquo;t Set Up Here.</h1>
+        <p class="not-found__copy">
+          Looks like you followed a moved or mistyped link. Head back to our Pune live stall
+          menu, download our PDF brochure, or message us directly on WhatsApp.
+        </p>
+
+        <div class="not-found__actions">
+          <a href="/" class="btn btn--primary">Back to Home</a>
+          <a
+            href={SITE.menuPdfUrl}
+            download="Crunch-and-Munch-Pune-Menu.pdf"
+            class="btn btn--secondary"
+          >
+            Download Menu PDF
+          </a>
+          <a
+            href={SITE.whatsappBaseUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--secondary"
+          >
+            Book on WhatsApp ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding-block: clamp(4rem, 10vw, 7rem);
+  }
+
+  .not-found__card {
+    max-width: 640px;
+    margin-inline: auto;
+    padding: clamp(1.75rem, 4vw, 3rem);
+  }
+
+  .not-found__title {
+    margin-top: 0.75rem;
+    font-size: var(--text-2xl);
+    color: var(--text);
+  }
+
+  .not-found__copy {
+    margin-top: 0.9rem;
+    font-size: var(--text-base);
+    color: var(--text-muted);
+  }
+
+  .not-found__actions {
+    margin-top: 1.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+</style>
