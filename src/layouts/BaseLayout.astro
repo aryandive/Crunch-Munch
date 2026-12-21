@@ -10,6 +10,7 @@ import '@fontsource/dm-sans/latin-700.css';
 import '../styles/tokens.css';
 import '../styles/global.css';
 
+import Analytics from '@vercel/analytics/astro';
 import { SITE } from '../data/site';
 
 interface Props {
@@ -128,13 +129,13 @@ const schemaPayload = structuredData ?? defaultSchema;
       <slot />
     </div>
 
+    <Analytics />
+
     <script>
-      import { inject } from '@vercel/analytics';
       import { initAmbientWebGL } from '../scripts/webgl';
       import { initScrollSystem } from '../scripts/scroll';
       import { initWhatsAppBuilder } from '../scripts/whatsapp-builder';
 
-      inject({ framework: 'astro' });
       initAmbientWebGL();
       initScrollSystem();
       initWhatsAppBuilder();
